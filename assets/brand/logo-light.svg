@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="gLightArrow" x1="128" y1="38" x2="128" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <path d="M108 46C108 41.58 111.58 38 116 38H140C144.42 38 148 41.58 148 46V106H184C190.8 106 194.4 114.05 189.8 119.05L133.8 179.85C130.65 183.27 125.35 183.27 122.2 179.85L66.2 119.05C61.6 114.05 65.2 106 72 106H108V46Z" fill="url(#gLightArrow)"/>
+  <path d="M60 186V198C60 205.73 66.27 212 74 212H182C189.73 212 196 205.73 196 198V186" stroke="#059669" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

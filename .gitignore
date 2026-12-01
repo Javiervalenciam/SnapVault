@@ -1,0 +1,39 @@
+# Rust & Cargo
+/target/
+**/target/
+**/*.rs.bk
+
+# Frontend (UI)
+/ui/node_modules/
+/ui/dist/
+
+# Build Artifacts & Installers (publish via GitHub Releases)
+/dist/
+*.lnk
+
+# Local Agent Config & Workspace Caches
+/.agents/
+/.unslop-anything/
+/.toolchain/
+/.cache/
+**/.cache_test_*/
+
+# Databases, Secrets & Environment
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.env
+.env.*
+cookies.txt
+*.pfx
+*.cer
+*.key
+*.pem
+
+# OS, Logs & Partials
+.DS_Store
+Thumbs.db
+*.log
+*.part

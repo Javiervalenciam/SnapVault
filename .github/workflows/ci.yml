@@ -1,0 +1,76 @@
+name: CI — Calidad, Seguridad y Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  quality-and-tests:
+    name: Lint, Tests, Audit & Bundle Budget (Windows 11)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Node.js 26
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: "npm"
+          cache-dependency-path: ui/package-lock.json
+
+      - name: Instalar Rust estable + clippy + rustfmt
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Frontend — Instalar, svelte-check, Vitest y Build
+        working-directory: ui
+        run: |
+          npm ci
+          npm run check
+          npm test
+          npm run build
+
+      - name: Verificar presupuesto Gzip Frontend (< 60 KB JS / < 15 KB CSS)
+        shell: pwsh
+        run: |
+          foreach ($f in Get-ChildItem ui/dist/assets/*) {
+            $bytes = [System.IO.File]::ReadAllBytes($f.FullName)
+            $ms = [System.IO.MemoryStream]::new()
+            $gz = [System.IO.Compression.GZipStream]::new($ms, [System.IO.Compression.CompressionLevel]::Optimal)
+            $gz.Write($bytes, 0, $bytes.Length)
+            $gz.Close()
+            $kb = [math]::Round($ms.ToArray().Length / 1024, 2)
+            Write-Host "$($f.Name): $kb KB gzip"
+            if ($f.Extension -eq ".js" -and $kb -ge 60) { throw "JS excede 60 KB gzip ($kb KB)" }
+            if ($f.Extension -eq ".css" -and $kb -ge 15) { throw "CSS excede 15 KB gzip ($kb KB)" }
+          }
+
+      - name: Rust — Formato (cargo fmt --check)
+        run: cargo fmt --all -- --check
+
+      - name: Rust — Clippy estricto (cero warnings)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Rust — Suite de Tests Unitarios e Integración
+        run: cargo test --workspace
+
+      - name: Seguridad y Licencias — cargo-audit & cargo-deny
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit,cargo-deny
+
+      - name: Ejecutar cargo audit y cargo deny
+        run: |
+          cargo audit
+          cargo deny check

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <!-- Fondo Squircle Obsidian-Esmeralda Profundo -->
+    <linearGradient id="svBg" x1="24" y1="16" x2="232" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B291E"/>
+      <stop offset="48%" stop-color="#061711"/>
+      <stop offset="100%" stop-color="#030B08"/>
+    </linearGradient>
+    <!-- Halo Radial Neón Verde -->
+    <radialGradient id="svGlow" cx="128" cy="72" r="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4ADE80" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#10B981" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Borde Metálico Verde Lima -> Esmeralda -->
+    <linearGradient id="svRim" x1="28" y1="20" x2="228" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#86EFAC" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#10B981" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#047857" stop-opacity="0.25"/>
+    </linearGradient>
+    <!-- Flecha Verde Principal (Lima Eléctrico -> Esmeralda Vivo) -->
+    <linearGradient id="svArrowMain" x1="128" y1="42" x2="128" y2="178" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BEF264"/>
+      <stop offset="32%" stop-color="#4ADE80"/>
+      <stop offset="72%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <!-- Faceta Derecha Sombreada para Volumen 3D Moderno -->
+    <linearGradient id="svArrowRight" x1="128" y1="48" x2="196" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="65%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <!-- Bandeja Inferior Luminosa -->
+    <linearGradient id="svDock" x1="56" y1="198" x2="200" y2="198" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="50%" stop-color="#86EFAC"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cuerpo Squircle Fluent 2 -->
+  <rect x="14" y="14" width="228" height="228" rx="56" fill="url(#svBg)"/>
+  <rect x="14" y="14" width="228" height="228" rx="56" fill="url(#svGlow)"/>
+  <rect x="16" y="16" width="224" height="224" rx="54" stroke="url(#svRim)" stroke-width="4"/>
+
+  <!-- Chevron Superior de Velocidad (Estela Aerodinámica) -->
+  <path d="M92 54L128 82L164 54" stroke="#86EFAC" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+
+  <!-- Flecha Verde Moderna Facetada (Cuerpo + Punta de Alto Impacto) -->
+  <path d="M108 46C108 41.5817 111.582 38 116 38H140C144.418 38 148 41.5817 148 46V106H184C190.8 106 194.4 114.05 189.8 119.05L133.8 179.85C130.65 183.27 125.35 183.27 122.2 179.85L66.2 119.05C61.6 114.05 65.2 106 72 106H108V46Z" fill="url(#svArrowMain)"/>
+
+  <!-- Bisel 3D Derecho -->
+  <path d="M128 38H140C144.418 38 148 41.5817 148 46V106H184C190.8 106 194.4 114.05 189.8 119.05L133.8 179.85C132.22 181.56 130.11 182.42 128 182.42V38Z" fill="url(#svArrowRight)" fill-opacity="0.55"/>
+
+  <!-- Brillo Especular Superior en las Alas -->
+  <path d="M73 110H112V44H128" stroke="#ECFCCB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.65"/>
+
+  <!-- Bandeja / Bóveda Multimedia Inferior -->
+  <path d="M60 184V198C60 205.732 66.268 212 74 212H182C189.732 212 196 205.732 196 198V184" stroke="url(#svDock)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

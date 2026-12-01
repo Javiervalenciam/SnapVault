@@ -1,0 +1,41 @@
+[package]
+name = "snapvault-app"
+description = "SnapVault — Descargador multimedia nativo para Windows 11"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+chrono.workspace = true
+mimalloc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+snapvault-core.workspace = true
+snapvault-engine.workspace = true
+snapvault-infra.workspace = true
+snapvault-providers.workspace = true
+tauri.workspace = true
+tauri-plugin-autostart.workspace = true
+tauri-plugin-clipboard-manager.workspace = true
+tauri-plugin-dialog.workspace = true
+tauri-plugin-notification.workspace = true
+tauri-plugin-opener.workspace = true
+tauri-plugin-shell.workspace = true
+tauri-plugin-single-instance.workspace = true
+tauri-plugin-store.workspace = true
+tauri-plugin-updater.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+tracing-appender.workspace = true
+uuid.workspace = true
+window-vibrancy.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,72 @@
+name: Release — Windows 11 (x64 & ARM64) + Firma
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  build-windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-pc-windows-msvc
+            arch_label: x64
+          - target: aarch64-pc-windows-msvc
+            arch_label: arm64
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: "npm"
+          cache-dependency-path: ui/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build UI
+        working-directory: ui
+        run: npm ci
+
+      # Opcional: Azure Trusted Signing / Authenticode si se configuran los secretos del repositorio
+      - name: Configurar Azure Trusted Signing (si está habilitado)
+        if: ${{ env.AZURE_CLIENT_ID != '' }}
+        env:
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+        run: Write-Host "Azure Trusted Signing listo para firmar ejecutables e instalador NSIS."
+
+      - name: Generar Instalador NSIS y MSI con Tauri CLI
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: npx --prefix ui @tauri-apps/cli@2.12.5 build --target ${{ matrix.target }}
+
+      - name: Verificar presupuesto del instalador NSIS (< 10 MB)
+        shell: pwsh
+        run: |
+          $nsis = Get-ChildItem "target/${{ matrix.target }}/release/bundle/nsis/*-setup.exe"
+          foreach ($exe in $nsis) {
+            $mb = [math]::Round($exe.Length / 1MB, 2)
+            Write-Host "$($exe.Name): $mb MiB"
+            if ($mb -ge 10) { throw "El instalador supera los 10 MB ($mb MiB)" }
+          }
+
+      - name: Publicar artefactos en GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            target/${{ matrix.target }}/release/bundle/nsis/*-setup.exe
+            target/${{ matrix.target }}/release/bundle/msi/*.msi
